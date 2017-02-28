@@ -7,6 +7,7 @@
  * nginx: 1.11.10
  * ModSecurity: [v3/dev/parser (8b8fd84)](https://github.com/SpiderLabs/ModSecurity/commit/8b8fd84528be935d48f20098dbd0de9966f046e9)
  * ModSecurity-nginx: [v3/dev/parser (9f6d3a7)](https://github.com/SpiderLabs/ModSecurity-nginx/commit/9f6d3a761181817aab41e6622798f9d47e648dee)
+ * environment: 2-core VirtualBox VM on MBP A1502 (early 2015, 2-core i5 2.9GHz)
 
 ```
 Summary for /modsec-off, RPS (count):
@@ -33,6 +34,7 @@ x  10        208.11        230.52        217.76       218.968     6.9131273
  * nginx: 1.11.10
  * ModSecurity: [v3/master (3a41308)](https://github.com/SpiderLabs/ModSecurity/commit/3a413080f90bc4657164a95e6e40ea57a71743b9)
  * ModSecurity-nginx: [master (134bd36)](https://github.com/SpiderLabs/ModSecurity-nginx/commit/134bd364892373b4852e3e73cf363ffb71b9dd6b)
+ * environment: 2-core VirtualBox VM on MBP A1502 (early 2015, 2-core i5 2.9GHz)
 
 ```
 Summary for /modsec-off, RPS (count):
