@@ -1,0 +1,55 @@
+# modsecurity-performance wiki
+
+## Sample results
+
+### 2017-02-28 (1)
+
+ * nginx: 1.11.10
+ * ModSecurity: [v3/dev/parser (8b8fd84)](https://github.com/SpiderLabs/ModSecurity/commit/8b8fd84528be935d48f20098dbd0de9966f046e9)
+ * ModSecurity-nginx: [v3/dev/parser (9f6d3a7)](https://github.com/SpiderLabs/ModSecurity-nginx/commit/9f6d3a761181817aab41e6622798f9d47e648dee)
+
+```
+Summary for /modsec-off, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      39445.56      46228.25      44283.87     43476.616     2184.7312
+ latency (ms)
+x  10           1.1          1.37          1.21         1.222   0.091627264
+
+Summary for /modsec-light, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10       8071.25      11953.68      10634.85     10374.126     1200.2281
+ latency (ms)
+x  10          4.23          7.82             5         5.358     1.2109941
+
+Summary for /modsec-full, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10         238.8        259.02        246.88       247.418     5.9640549
+ latency (ms)
+x  10        208.11        230.52        217.76       218.968     6.9131273
+```
+
+### 2017-02-28 (2)
+
+ * nginx: 1.11.10
+ * ModSecurity: [v3/master (3a41308)](https://github.com/SpiderLabs/ModSecurity/commit/3a413080f90bc4657164a95e6e40ea57a71743b9)
+ * ModSecurity-nginx: [master (134bd36)](https://github.com/SpiderLabs/ModSecurity-nginx/commit/134bd364892373b4852e3e73cf363ffb71b9dd6b)
+
+```
+Summary for /modsec-off, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10       38136.4      47561.79      44300.42     43351.954     2743.1755
+ latency (ms)
+x  10          1.07           1.4          1.19         1.206   0.099911072
+
+Summary for /modsec-light, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      10120.76       12979.9      12727.41     12290.594     891.67524
+ latency (ms)
+x  10          3.88          5.02          3.98         4.128    0.34726871
+
+Summary for /modsec-full, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10        334.64        370.86        363.77       356.733     13.667706
+ latency (ms)
+x  10        142.49        158.27        147.04       148.176     5.8598297
+```
