@@ -55,3 +55,33 @@ x  10        334.64        370.86        363.77       356.733     13.667706
  latency (ms)
 x  10        142.49        158.27        147.04       148.176     5.8598297
 ```
+
+### 2017-03-05
+
+ * nginx: 1.11.10
+ * ModSecurity: [v3/dev/parser (8b8fd84)](https://github.com/SpiderLabs/ModSecurity/commit/8b8fd84528be935d48f20098dbd0de9966f046e9)
+ * ModSecurity-nginx: [v3/dev/parser (9f6d3a7)](https://github.com/SpiderLabs/ModSecurity-nginx/commit/9f6d3a761181817aab41e6622798f9d47e648dee)
+ * environment: 12-core KVM/libvirt VM on bare-metal server (Intel Xeon E5645 2.4GHz, 24 cores total)
+ * configuration details:
+  * nginx: `worker_processes 6; worker_cpu_affinity 111111000000;`
+  * wrk: `taskset -c 0-5 wrk -t6 -c600 -d30s` (10 iterations)
+
+```
+Summary for /modsec-off, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      87538.41      97062.44      93506.49      92832.83     2717.0839
+ latency (ms)
+x  10          6.22          6.88          6.49         6.508    0.21054427
+
+Summary for /modsec-light, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      27984.07      31588.76      31013.95     30484.634     1151.9494
+ latency (ms)
+x  10         18.98         21.57         20.06         20.01    0.81266366
+
+Summary for /modsec-full, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10         164.5        251.93        181.79       191.226     28.760167
+ latency (ms)
+x  10        197.41        429.26        330.67       308.639     73.228166
+```
