@@ -85,3 +85,21 @@ x  10         164.5        251.93        181.79       191.226     28.760167
  latency (ms)
 x  10        197.41        429.26        330.67       308.639     73.228166
 ```
+
+The numbers for `/modsec-off` and `/modsec-light` with multi-worker nginx setup are significantly better than in single-worker mode, but `/modsec-full` does not show any difference. In the process of investigation it turned out that disabling audit log (by setting `SecAuditEngine Off`) greatly improves overall performance with OWASP CRS v3.0.0 loaded:
+
+```
+Summary for /modsec-full, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10        577.99        864.63        854.69       823.902      87.17359
+ latency (ms)
+x  10        633.42        730.81        646.95       654.834     28.487218
+```
+
+Further investigation showed that in case of `SecAuditEngine RelevantOnly` only one CPU core (among the set of cores nginx is using according to `worker_cpu_affinity`) is 100% busy:
+
+![](https://raw.githubusercontent.com/defanator/modsecurity-performance/master/images/htop-secauditengine-relevantonly.png)
+
+With `SecAuditEngine Off`, all cores that are being used by nginx are constantly busy:
+
+![](https://github.com/defanator/modsecurity-performance/blob/master/images/htop-secauditengine-off.png?raw=true)
