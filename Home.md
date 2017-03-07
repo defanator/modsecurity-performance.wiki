@@ -103,3 +103,30 @@ Further investigation showed that in case of `SecAuditEngine RelevantOnly` only 
 With `SecAuditEngine Off`, all cores that are being used by nginx are constantly busy:
 
 ![](https://github.com/defanator/modsecurity-performance/blob/master/images/htop-secauditengine-off.png?raw=true)
+
+### 2017-03-07
+
+ * nginx: 1.11.10
+ * ModSecurity: [v3/master (53485c7)](https://github.com/SpiderLabs/ModSecurity/commit/53485c7f74016bc44ca2cecdbeb3c213bfba047c)
+ * ModSecurity-nginx: [master (5175214)](https://github.com/SpiderLabs/ModSecurity-nginx/commit/517521473cf2d290b2f3c948e20fbfd6064ad8e2)
+ * environment: 2-core VirtualBox VM on MBP A1502 (early 2015, 2-core i5 2.9GHz)
+
+```
+Summary for /modsec-off, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      44040.08       56882.7      53699.65     51600.859     4057.3947
+ latency (ms)
+x  10          0.87          1.14          0.99         0.977   0.084859361
+
+Summary for /modsec-light, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      10568.21      13532.37      12921.28      12336.21     1207.9385
+ latency (ms)
+x  10          3.71          4.74           3.9         4.104    0.42893149
+
+Summary for /modsec-full, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10        238.79        259.41        253.79        250.74     7.4913906
+ latency (ms)
+x  10        207.47        221.61        213.96       213.635     5.7969556
+```
