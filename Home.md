@@ -216,3 +216,5 @@ x  10        580.29         626.9        600.27       598.622     14.275303
 ```
 
 With the recent sources all the nginx workers are busy while benchmarking `/modsec-full` location ([previously](https://github.com/defanator/modsecurity-performance/wiki#2017-03-05) only one worker process reached to 100% CPU usage).
+
+Also, turning `SecAuditEngine Off` does not affect latency && rps anymore.
