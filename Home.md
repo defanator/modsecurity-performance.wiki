@@ -157,3 +157,30 @@ x  10        270.44        284.01        278.54       278.824     4.1302763
  latency (ms)
 x  10        187.65        198.52        191.41       191.247     3.5242337
 ```
+
+### 2017-03-10
+
+ * nginx: 1.11.10
+ * ModSecurity: [v3/master (b58f713)](https://github.com/SpiderLabs/ModSecurity/commit/b58f713fe98cec4cb693722b908895af7e0eb45b)
+ * ModSecurity-nginx: [master (3de175b)](https://github.com/SpiderLabs/ModSecurity-nginx/commit/3de175bdcbfa704a308d0e26fa8e34c0bb6b21ac)
+ * environment: 2-core VirtualBox VM on MBP A1502 (early 2015, 2-core i5 2.9GHz)
+
+```
+Summary for /modsec-off, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      46879.99      58925.23      53077.84     53435.713     3596.6361
+ latency (ms)
+x  10          0.85        843.78          0.96        85.236      266.5252
+
+Summary for /modsec-light, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      10060.67      13613.14      12955.81     12213.674     1312.7484
+ latency (ms)
+x  10          3.67          5.16          4.02         4.164     0.5084661
+
+Summary for /modsec-full, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10        271.63        295.32        290.55       287.362     7.2825313
+ latency (ms)
+x  10        179.23        192.48        183.71       185.278     4.2224369
+```
