@@ -158,7 +158,7 @@ x  10        270.44        284.01        278.54       278.824     4.1302763
 x  10        187.65        198.52        191.41       191.247     3.5242337
 ```
 
-### 2017-04-11
+### 2017-04-11 (1)
 
  * nginx: 1.11.10
  * ModSecurity: [v3/master (b58f713)](https://github.com/SpiderLabs/ModSecurity/commit/b58f713fe98cec4cb693722b908895af7e0eb45b)
@@ -184,3 +184,35 @@ x  10        271.63        295.32        290.55       287.362     7.2825313
  latency (ms)
 x  10        179.23        192.48        183.71       185.278     4.2224369
 ```
+
+### 2017-04-11 (2)
+
+ * nginx: 1.11.10
+ * ModSecurity: [v3/master (b58f713)](https://github.com/SpiderLabs/ModSecurity/commit/b58f713fe98cec4cb693722b908895af7e0eb45b)
+ * ModSecurity-nginx: [master (3de175b)](https://github.com/SpiderLabs/ModSecurity-nginx/commit/3de175bdcbfa704a308d0e26fa8e34c0bb6b21ac)
+ * environment: 12-core KVM/libvirt VM on bare-metal server (Intel Xeon E5645 2.4GHz, 24 cores total)
+ * configuration details:
+  * nginx: `worker_processes 6; worker_cpu_affinity 111111000000;`
+  * wrk: `taskset -c 0-5 wrk -t6 -c600 -d30s` (10 iterations)
+
+```
+Summary for /modsec-off, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      97613.95     101573.29      99853.65     99354.804     1370.9853
+ latency (ms)
+x  10          5.94          6.85          6.11         6.145     0.2596258
+
+Summary for /modsec-light, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      23101.87      31886.19      31184.36     30033.129     2761.2698
+ latency (ms)
+x  10         18.89         26.73            20        21.017     2.5738603
+
+Summary for /modsec-full, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10        931.68        946.17        939.08       939.032     4.0696869
+ latency (ms)
+x  10        580.29         626.9        600.27       598.622     14.275303
+```
+
+With the recent sources all the nginx workers are busy while benchmarking `/modsec-full` location ([previously](https://github.com/defanator/modsecurity-performance/wiki#2017-03-05) only one worker process reached to 100% CPU usage).
