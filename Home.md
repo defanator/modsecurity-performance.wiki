@@ -218,3 +218,34 @@ x  10        580.29         626.9        600.27       598.622     14.275303
 With the recent sources all the nginx workers are busy while benchmarking `/modsec-full` location ([previously](https://github.com/defanator/modsecurity-performance/wiki#2017-03-05) only one worker process reached to 100% CPU usage).
 
 Also, turning `SecAuditEngine Off` does not affect latency && rps anymore.
+
+### 2017-08-21
+
+ * **OS updated to Ubuntu 17.04 "zesty" (kernel 4.10.0-30-generic #34-Ubuntu)**
+ * nginx: 1.13.4
+ * ModSecurity: [v3/master (8d6209f)](https://github.com/SpiderLabs/ModSecurity/commit/8d6209f6521b55436e77c082394eaa27a2471e18)
+ * ModSecurity-nginx: [master (abbf2c4)](https://github.com/SpiderLabs/ModSecurity-nginx/commit/abbf2c47f6f3205484a1a9db618e067dce213b89)
+ * environment: 12-core KVM/libvirt VM on bare-metal server (Intel Xeon E5645 2.4GHz, 24 cores total)
+ * configuration details:
+  * nginx: `worker_processes 6; worker_cpu_affinity 111111000000;`
+  * wrk: `taskset -c 0-5 wrk -t6 -c600 -d30s` (10 iterations)
+
+```
+Summary for /modsec-off, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      53343.88     103336.29     100394.62     94998.443     14838.037
+ latency (ms)
+x  10          5.81         11.35          6.12          6.58     1.6827689
+
+Summary for /modsec-light, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      20488.98      29468.81       28974.4     28141.574     2706.7983
+ latency (ms)
+x  10         20.44         29.72         21.36         22.29     2.7457927
+
+Summary for /modsec-full, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10        813.95         965.7        940.75       931.136     42.406455
+ latency (ms)
+x  10        541.48        627.62        605.03       599.103     23.770327
+```
