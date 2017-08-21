@@ -225,7 +225,7 @@ Also, turning `SecAuditEngine Off` does not affect latency && rps anymore.
  * nginx: 1.13.4
  * ModSecurity: [v3/master (8d6209f)](https://github.com/SpiderLabs/ModSecurity/commit/8d6209f6521b55436e77c082394eaa27a2471e18)
  * ModSecurity-nginx: [master (abbf2c4)](https://github.com/SpiderLabs/ModSecurity-nginx/commit/abbf2c47f6f3205484a1a9db618e067dce213b89)
- * environment: 12-core KVM/libvirt VM on bare-metal server (Intel Xeon E5645 2.4GHz, 24 cores total)
+ * environment: 12-core KVM/libvirt VM on bare-metal server (**Intel Xeon E5-2660 2.20GHz, 32 cores total**)
  * configuration details:
   * nginx: `worker_processes 6; worker_cpu_affinity 111111000000;`
   * wrk: `taskset -c 0-5 wrk -t6 -c600 -d30s` (10 iterations)
