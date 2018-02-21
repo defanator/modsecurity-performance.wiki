@@ -332,3 +332,33 @@ test@vagrant:~$ ./batchbench.sh stats
 ```
 
 "Bad" changeset: https://github.com/SpiderLabs/ModSecurity/commit/fa7973a4ef99b0d91122d16ffee51744288d037f
+
+### 2018-02-21
+
+ * nginx: 1.13.9
+ * ModSecurity: [v3/master (2b052b0)](https://github.com/SpiderLabs/ModSecurity/commit/2b052b0edb38b5a7fd0de9ee54f2434fee217cbf) after merging things from `v3/dev/performance`
+ * ModSecurity-nginx: [master (c0ae166)](https://github.com/SpiderLabs/ModSecurity-nginx/commit/c0ae166cc30c01b96147b6bc3d0cda708f5cdfb7)
+ * environment: 16-core KVM/libvirt VM on bare-metal server (Intel Xeon E5-2660 2.20GHz, 32 cores total)
+ * configuration details:
+  * nginx: `worker_processes 8; worker_cpu_affinity 1111111100000000;`
+  * wrk: `taskset -c 0-7 wrk -t8 -c800 -d30s` (10 iterations)
+
+```
+Summary for /modsec-off, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10     122166.89     130836.04     127696.53     127721.72     2512.4105
+ latency (ms)
+x  10          6.13          6.55          6.28         6.293    0.11954079
+
+Summary for /modsec-light, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      21701.01      22558.73      22176.23     22137.719     263.26924
+ latency (ms)
+x  10         35.47         37.07         36.41         36.27    0.46714261
+
+Summary for /modsec-full, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10       1417.27       1470.06       1444.13      1442.311      18.23003
+ latency (ms)
+x  10        510.99        556.53        529.76       530.937     12.394951
+```
