@@ -333,7 +333,7 @@ test@vagrant:~$ ./batchbench.sh stats
 
 "Bad" changeset: https://github.com/SpiderLabs/ModSecurity/commit/fa7973a4ef99b0d91122d16ffee51744288d037f
 
-### 2018-02-21
+### 2018-02-21 (1)
 
  * nginx: 1.13.9
  * ModSecurity: [v3/master (2b052b0)](https://github.com/SpiderLabs/ModSecurity/commit/2b052b0edb38b5a7fd0de9ee54f2434fee217cbf) after merging things from `v3/dev/performance`
@@ -361,4 +361,35 @@ Summary for /modsec-full, RPS (count):
 x  10       1417.27       1470.06       1444.13      1442.311      18.23003
  latency (ms)
 x  10        510.99        556.53        529.76       530.937     12.394951
+```
+
+### 2018-02-21 (2)
+
+ * **re-run after this change: [perfrun: align request URI and headers with test/benchmark/benchmark.cc (58429f5)](https://github.com/defanator/modsecurity-performance/commit/58429f5eb04daa79de54f6a0f949cf5d55bfaba7)**, to make benchmark parameters in line with official sources and [batchperfrun.sh](https://github.com/defanator/modsecurity-performance/blob/master/states/files/batchperfrun.sh)
+ * nginx: 1.13.9
+ * ModSecurity: [v3/master (2b052b0)](https://github.com/SpiderLabs/ModSecurity/commit/2b052b0edb38b5a7fd0de9ee54f2434fee217cbf) after merging things from `v3/dev/performance`
+ * ModSecurity-nginx: [master (c0ae166)](https://github.com/SpiderLabs/ModSecurity-nginx/commit/c0ae166cc30c01b96147b6bc3d0cda708f5cdfb7)
+ * environment: 16-core KVM/libvirt VM on bare-metal server (Intel Xeon E5-2660 2.20GHz, 32 cores total)
+ * configuration details:
+  * nginx: `worker_processes 8; worker_cpu_affinity 1111111100000000;`
+  * wrk: `taskset -c 0-7 wrk -t8 -c800 -d30s` (10 iterations)
+
+```
+Summary for /modsec-off, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10     111668.95     115903.34     113320.77     113303.27     1325.0454
+ latency (ms)
+x  10          6.97          7.23          7.06         7.076   0.082758014
+
+Summary for /modsec-light, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      15669.93      16356.81      16205.53     16158.662      198.1997
+ latency (ms)
+x  10         49.02          51.4         49.52        49.699    0.71657286
+
+Summary for /modsec-full, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10        763.27        798.54        776.69       777.669     11.918996
+ latency (ms)
+x  10        875.06        916.94        905.78       898.856     14.756683
 ```
