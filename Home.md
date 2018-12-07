@@ -513,3 +513,37 @@ x  10       1884.92       1911.93       1907.13      1904.496     8.2964667
  latency (ms)
 x  10        397.87        414.55        406.69       405.927     4.6669811
 ```
+
+### 2018-12-07
+
+ * nginx: 1.15.7
+ * ModSecurity: [v3/master (dccb5e9)](https://github.com/SpiderLabs/ModSecurity/commit/dccb5e9e5f80b0e7fd810c968669ec9f3d1955f2)
+ * ModSecurity-nginx: [master (71ede63)](https://github.com/SpiderLabs/ModSecurity-nginx/commit/71ede635d38c7f2fdd1ba460af0eec3866050ba0)
+ * environment: 16-core KVM/libvirt VM on bare-metal server (Intel Xeon E5-2660 2.20GHz, 32 cores total)
+ * configuration details:
+  * nginx: `worker_processes 8; worker_cpu_affinity 1111111100000000;`
+  * wrk: `taskset -c 0-7 wrk -t8 -c800 -d30s` (10 iterations)
+
+**This is the first run with OWASP CRS v3.1.0, see the additional lines in `/modsec-full` summary for details.**
+
+```
+Summary for /modsec-off, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10     105543.15     112490.26     109268.13      108790.7      2187.883
+ latency (ms)
+x  10           7.1          7.57          7.41         7.346    0.14751271
+
+Summary for /modsec-light, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      21308.09      21990.39      21870.31     21682.953     273.70082
+ latency (ms)
+x  10          36.5         37.76         37.08         37.01    0.45379878
+
+Summary for /modsec-full, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10       1834.72       1867.11       1849.84      1850.466     8.6556291  CRS-3.0.2
+x  10       1628.18       1650.43        1642.9      1641.119     6.9510326  CRS-3.1.0
+ latency (ms)
+x  10        409.63           423        417.61        416.55     4.3320588  CRS-3.0.2
+x  10        457.12        473.26        464.36       466.489     5.5867451  CRS-3.1.0
+```
