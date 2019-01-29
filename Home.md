@@ -579,3 +579,5 @@ x  10       1810.25       1830.98       1826.33      1821.652     8.1019844 CRS-
 x  10        474.68        485.21        478.43       478.933     3.4890975 CRS-3.1.0
 x  10        418.63        427.53        423.85       423.534      2.833087 CRS-3.0.2
 ```
+
+The difference between CRS v3.0.2 and v3.1.0 could be directly related to a number of rules in each set: v3.0.2 includes 1398 rules, while v3.1.0 includes 1634 rules.
