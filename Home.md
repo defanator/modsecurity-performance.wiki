@@ -581,3 +581,34 @@ x  10        418.63        427.53        423.85       423.534      2.833087 CRS-
 ```
 
 The difference between CRS v3.0.2 and v3.1.0 could be directly related to a number of rules in each set: v3.0.2 includes 1398 rules, while v3.1.0 includes 1634 rules.
+
+### 2019-07-01
+
+ * nginx: 1.17.1
+ * ModSecurity: [v3/master (341a5d0)](https://github.com/SpiderLabs/ModSecurity/commit/341a5d01e1e4d01ac84180e241ffcf44e9d0bcb8)
+ * ModSecurity-nginx: [master (d7101e1)](https://github.com/SpiderLabs/ModSecurity-nginx/commit/d7101e13685efd7e7c9f808871b202656a969f4b)
+ * **CRS 3.1.1**
+ * environment: 16-core KVM/libvirt VM on bare-metal server (Intel Xeon E5-2660 2.20GHz, 32 cores total)
+ * configuration details:
+  * nginx: `worker_processes 8; worker_cpu_affinity 1111111100000000;`
+  * wrk: `taskset -c 0-7 wrk -t8 -c800 -d30s` (10 iterations)
+
+```
+Summary for /modsec-off, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      98091.78     106938.22     105060.97     103888.56     3245.3037
+ latency (ms)
+x  10          7.47          8.14          7.68         7.701    0.24883953
+
+Summary for /modsec-light, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      22156.14      23340.17      23122.49     22959.138     413.44775
+ latency (ms)
+x  10         34.57         36.24         34.74        35.003    0.63827981
+
+Summary for /modsec-full, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10       1661.53       1686.23       1679.72      1676.297     8.0527098
+ latency (ms)
+x  10        448.38        463.01         457.4       455.248     4.8808305
+```
