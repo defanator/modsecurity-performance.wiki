@@ -645,3 +645,34 @@ x  10         465.2        492.45        472.23       473.772     7.7670398
 ```
 
 For the record, CRS v3.2.0 includes 1792 rules.
+
+### 2020-01-10
+
+ * **this is a test run of v3/dev/3.1-experimental branch with CRS 3.2.0**
+ * nginx: 1.17.6
+ * ModSecurity: [v3/dev/3.1-experimental (b27e19f)](https://github.com/SpiderLabs/ModSecurity/commit/b27e19fa3ddb026840b1ce588badbf110b93a10b)
+ * ModSecurity-nginx: [master (aafc503)](https://github.com/SpiderLabs/ModSecurity-nginx/commit/aafc503b8e19bb3be6366894491b92af6750715a)
+ * environment: 16-core KVM/libvirt VM on bare-metal server (Intel Xeon E5-2660 2.20GHz, 32 cores total)
+ * configuration details:
+  * nginx: `worker_processes 8; worker_cpu_affinity 1111111100000000;`
+  * wrk: `taskset -c 0-7 wrk -t8 -c800 -d30s` (10 iterations)
+
+```
+Summary for /modsec-off, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10     100289.81     111335.29     107949.91     107080.09     2990.3983
+ latency (ms)
+x  10          7.19          7.97          7.43         7.477    0.21354417
+
+Summary for /modsec-light, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10      26464.76      26920.84      26838.58     26755.259     160.80682
+ latency (ms)
+x  10         29.83         30.24         29.97        29.986    0.13517067
+
+Summary for /modsec-full, RPS (count):
+    N           Min           Max        Median           Avg        Stddev
+x  10        735.72        878.18        809.43       808.097     55.550027
+ latency (ms)
+x  10        733.39        803.68         781.7       778.334     21.400988
+```
